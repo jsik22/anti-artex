@@ -1,4 +1,4 @@
-indicator,type,status_2026-11-29,recommendation,sources,note
+indicator,type,status_2026-11-30,recommendation,sources,note
 0de14c77-b9b0-4137-9360-34878a929827,azure-app-id,,사냥(로그 대조),Microsoft; SentinelOne,
 2399d300-6fca-4e6a-a686-399fefe75b83,azure-app-id,,사냥(로그 대조),ConnectWise / Huntress(MalwareMustDie 목록 경유),
 24205314-2b89-4e07-a2a4-579e898a5640,azure-app-id,,사냥(로그 대조),Huntress; Microsoft; SentinelOne,
@@ -35,7 +35,7 @@ www.ddduuuppp.com,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdSt
 xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hunt.io; SentinelOne; Zscaler,
 101.53.80.20,ipv4,최근 관측 있음,사냥(로그 대조),CrowdStrike; SentinelOne,
 102.216.154.102,ipv4,최근 관측 없음,기록용(최근 관측 없음),Datadog Security Labs; SentinelOne,
-103.248.148.84,ipv4,최근 관측 있음,기록용(최근 관측 없음),CrowdStrike; SentinelOne,
+103.248.148.84,ipv4,최근 관측 있음,사냥(로그 대조),CrowdStrike; SentinelOne,
 103.54.154.32,ipv4,최근 관측 없음,기록용(최근 관측 없음),Datadog Security Labs; SentinelOne,
 103.54.154.40,ipv4,최근 관측 없음,기록용(최근 관측 없음),Datadog Security Labs; SentinelOne,
 104.168.112.237,ipv4,최근 관측 있음,사냥(로그 대조),Check Point,
