@@ -1,4 +1,4 @@
-indicator,type,status_2026-11-30,recommendation,sources,note
+indicator,type,status_2026-12-01,recommendation,sources,note
 0de14c77-b9b0-4137-9360-34878a929827,azure-app-id,,사냥(로그 대조),Microsoft; SentinelOne,
 2399d300-6fca-4e6a-a686-399fefe75b83,azure-app-id,,사냥(로그 대조),ConnectWise / Huntress(MalwareMustDie 목록 경유),
 24205314-2b89-4e07-a2a4-579e898a5640,azure-app-id,,사냥(로그 대조),Huntress; Microsoft; SentinelOne,
@@ -112,6 +112,7 @@ c7a884afcd7f91408921890d9617bef6bfac3dae992bc25bb9c48c0395a60842,tls-cert-sha256
 ARTEX-worker/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
 Mozilla/5.0,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,
 Mozilla/5.0 (ARTEX),user-agent,,사냥(로그 대조),Eye Security,
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) research-readonly,user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(457회) (2026-12-01 Bitrise IOC CSV에서 추가)
 Mozilla/5.0 (Windows NT 10.0; Win64; x64),user-agent,,단독 판단 금지(일반 도구 UA),Wiz,
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest,user-agent,,사냥(로그 대조),Datadog Security Labs,
 Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,
@@ -124,6 +125,9 @@ Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0,user-agent,,사냥(로그 대�
 Mozilla/5.0 (X11; Linux x86_64; rv:38.0) Gecko/20100101 Firefox/38.0,user-agent,,단독 판단 금지(일반 도구 UA),Eye Security,
 Mozilla/5.0 (compatible; ArtEx/1.0),user-agent,,사냥(로그 대조),BleepingComputer(MalwareMustDie 목록 경유),
 Mozilla/5.0 (compatible; ArtExVerify/1.0),user-agent,,사냥(로그 대조),Eye Security,
+Mozilla/5.0 (compatible; authorized-pentest/bitrise-readonly),user-agent,,사냥(로그 대조),Bitrise,"Bitrise 스캐너 UA(1,074회). 표적 이름이 들어간다 — authorized-pentest/<표적>-readonly (2026-12-01 Bitrise IOC CSV에서 추가)"
+Mozilla/5.0 (compatible; authorized-security-research),user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(369회) (2026-12-01 Bitrise IOC CSV에서 추가)
+Mozilla/5.0 (research; read-only; pentest),user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(383회) (2026-12-01 Bitrise IOC CSV에서 추가)
 Mozilla/5.0 (spa-api-recon),user-agent,,사냥(로그 대조),ExtraHop,
 Mozilla/5.0 ARTeX,user-agent,,사냥(로그 대조),Datadog Security Labs,
 Python-urllib/3.12,user-agent,,단독 판단 금지(일반 도구 UA),Huntress; Wiz,
@@ -137,9 +141,12 @@ artex-readonly/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
 artex-spawn/1,user-agent,,사냥(로그 대조),Datadog Security Labs,
 artex-verify/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
 azure-toolkit/1.0,user-agent,,단독 판단 금지(일반 도구 UA),Microsoft,
+bitrise-pentest-probe/1.0 (authorized read-only),user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(159회). 표적 이름이 들어간다 — <표적>-pentest-probe (2026-12-01 Bitrise IOC CSV에서 추가)
 curl/7.88.1,user-agent,,단독 판단 금지(일반 도구 UA),Huntress; JPCERT/CC,
 norma/0.4,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,
 os/linux#6.8.0-147-generic,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,UA 안의 부분 문자열
+pentest-probe-i5938/1.0,user-agent,,사냥(로그 대조),Bitrise,"Bitrise 스캐너 UA(12,813회). 숫자는 반복 번호라 표적마다 다르다 — pentest-probe-i 접두로 찾는다 (2026-12-01 Bitrise IOC CSV에서 추가)"
+pentest-probe-readonly/1.0 (authorized read-only baseline),user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(76회) (2026-12-01 Bitrise IOC CSV에서 추가)
 python-requests/2.31,user-agent,,단독 판단 금지(일반 도구 UA),Huntress,
 python-requests/2.31.0,user-agent,,단독 판단 금지(일반 도구 UA),Microsoft,
 python-requests/2.34.2,user-agent,,단독 판단 금지(일반 도구 UA),JPCERT/CC,
