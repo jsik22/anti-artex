@@ -54,3 +54,36 @@ detection:
 falsepositives:
   - Norma SDK를 쓰는 다른 에이전트(norma/는 ARTEX 전용이 아님)
 level: medium
+---
+# 3) curl 경로 확인 연속: 한 출발지가 60초 안에 curl로 서로 다른 경로를 15개 이상 요청한다(워커 curl 정찰, 2026-12-04).
+#    ARTEX 전용이 아닌 자동화 일반 신호. ARTEX 도구 UA가 없는 회차의 빈 곳을 메운다.
+#    실험실: 생성 대본 112회 중 41회(기존 신호에 안 걸린 5회 중 4회 포함), 회차 간 대본 2회 중 2회. 정상 curl 출발지 39개 중 0개(최댓값 11).
+title: Scripted curl path checks from one source (base)
+id: 5a6075f5-faff-4447-b7c4-4a548183a63b
+name: anti_artex_curl_request
+status: experimental
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent|startswith: 'curl/'
+  condition: selection
+level: informational
+---
+title: Scripted curl path checks from one source (many distinct paths)
+id: f05da4fb-16b7-488a-93d8-33b6b9878c5e
+status: experimental
+correlation:
+  type: value_count
+  rules:
+    - anti_artex_curl_request
+  group-by:
+    - c-ip
+  timespan: 60s
+  condition:
+    field: cs-uri-stem
+    gte: 15
+falsepositives:
+  - curl로 여러 엔드포인트를 도는 모니터링·배포 점검 스크립트(출발지를 제외 목록에 넣는다)
+level: low
+

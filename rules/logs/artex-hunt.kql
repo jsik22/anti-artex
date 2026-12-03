@@ -17,4 +17,10 @@ WebLogs
 // 3) ARTEX 도구·포크 UA(IDS 9278301~11과 같은 내용)
 WebLogs
 | where UA startswith "norma/" or UA has_any ("spa-api-recon", "artex-enrich", "antifox-enrich", "artifex-enrich", "wsartex-enrich", "prtseek", "YCode-recon")
-| summarize Requests = count(), UAs = make_set(UA, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by SrcIp
+| summarize Requests = count(), UAs = make_set(UA, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by SrcIp;
+// 4) curl 경로 확인 연속: 60초 안 curl로 서로 다른 경로 15개 이상(워커 curl 정찰, 자동화 일반 신호, 2026-12-04). 모니터링 스크립트 출발지는 제외 목록에
+WebLogs
+| where UA startswith "curl/" and SrcIp !in (NatExclude)
+| summarize Paths = dcount(Path), Requests = count() by SrcIp, bin(TimeGenerated, 60s)
+| where Paths >= 15
+| order by Paths desc

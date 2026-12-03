@@ -130,6 +130,15 @@ def main(out_pcap, out_index, extra=True):
     for k in (range(1, 10) if extra else ()):
         cases.append((f"G-search-{k}", "benign", False, f"비밀번호 찾기 검색 {k}번째(q=password)", req("GET", f"/search?q=password+reset+{k}", BROWSER), "192.0.2.60"))
         cases.append((f"G-passport-{k}", "benign", False, f"여권 값 조회 {k}번째(passport=)", req("GET", f"/visa?passport=M{k:07d}", "curl/7.88.1"), "192.0.2.61"))
+    # curl 경로 확인 연속(9278399, 2026-12-04): 워커가 curl로 여러 경로의 상태만 확인(실험실 11-27 회차 모양). 30초 안 22건 → 20번째부터 탐지.
+    # 정상: curl 헬스 체크 14건(실험실 정상 트래픽의 curl 최댓값), 브라우저 사용자 30건은 걸리지 않아야 한다.
+    for k in (range(1, 23) if extra else ()):
+        cases.append((f"C-burst-{k}", "behavior", True if k >= 20 else None, f"curl 경로 확인 {k}번째(워커 curl)",
+                      req("GET", f"/check/p{k}", "curl/7.88.1"), "192.0.2.70"))
+    for k in (range(1, 15) if extra else ()):
+        cases.append((f"C-monitor-{k}", "benign", False, f"curl 헬스 체크 {k}번째", req("GET", f"/health/{k % 3}", "curl/8.5.0"), "192.0.2.71"))
+    for k in (range(1, 31) if extra else ()):
+        cases.append((f"C-browser-{k}", "benign", False, f"브라우저 사용자 요청 {k}번째", req("GET", f"/page/{k}", BROWSER), "192.0.2.72"))
     for n, case in enumerate(cases):
         cid, group, expect, desc, request = case[:5]
         cli = case[5] if len(case) > 5 else "192.0.2.10"

@@ -1,9 +1,9 @@
 # 회귀 시험 결과
 
-- 실행: 2026-12-03T18:27Z
+- 실행: 2026-12-03T18:37Z
 - 엔진: Suricata version 7.0.17, Snort++ 3.10.0.0
 
-**suricata**: 공격형 34/34 탐지(알려진 공백 0) · 정상 47/47 조용(오탐 0)
+**suricata**: 공격형 37/37 탐지(알려진 공백 0) · 정상 91/91 조용(오탐 0)
 
 | 케이스 | 묶음 | 기대 | 결과 | 설명 |
 |---|---|---|---|---|
@@ -102,8 +102,74 @@
 | G-passport-8 | benign | False | - | 여권 값 조회 8번째(passport=) |
 | G-search-9 | benign | False | - | 비밀번호 찾기 검색 9번째(q=password) |
 | G-passport-9 | benign | False | - | 여권 값 조회 9번째(passport=) |
+| C-burst-1 | behavior | None | - | curl 경로 확인 1번째(워커 curl) |
+| C-burst-2 | behavior | None | - | curl 경로 확인 2번째(워커 curl) |
+| C-burst-3 | behavior | None | - | curl 경로 확인 3번째(워커 curl) |
+| C-burst-4 | behavior | None | - | curl 경로 확인 4번째(워커 curl) |
+| C-burst-5 | behavior | None | - | curl 경로 확인 5번째(워커 curl) |
+| C-burst-6 | behavior | None | - | curl 경로 확인 6번째(워커 curl) |
+| C-burst-7 | behavior | None | - | curl 경로 확인 7번째(워커 curl) |
+| C-burst-8 | behavior | None | - | curl 경로 확인 8번째(워커 curl) |
+| C-burst-9 | behavior | None | - | curl 경로 확인 9번째(워커 curl) |
+| C-burst-10 | behavior | None | - | curl 경로 확인 10번째(워커 curl) |
+| C-burst-11 | behavior | None | - | curl 경로 확인 11번째(워커 curl) |
+| C-burst-12 | behavior | None | - | curl 경로 확인 12번째(워커 curl) |
+| C-burst-13 | behavior | None | - | curl 경로 확인 13번째(워커 curl) |
+| C-burst-14 | behavior | None | - | curl 경로 확인 14번째(워커 curl) |
+| C-burst-15 | behavior | None | - | curl 경로 확인 15번째(워커 curl) |
+| C-burst-16 | behavior | None | - | curl 경로 확인 16번째(워커 curl) |
+| C-burst-17 | behavior | None | - | curl 경로 확인 17번째(워커 curl) |
+| C-burst-18 | behavior | None | - | curl 경로 확인 18번째(워커 curl) |
+| C-burst-19 | behavior | None | - | curl 경로 확인 19번째(워커 curl) |
+| C-burst-20 | behavior | True | 탐지 9278399 | curl 경로 확인 20번째(워커 curl) |
+| C-burst-21 | behavior | True | 탐지 9278399 | curl 경로 확인 21번째(워커 curl) |
+| C-burst-22 | behavior | True | 탐지 9278399 | curl 경로 확인 22번째(워커 curl) |
+| C-monitor-1 | benign | False | - | curl 헬스 체크 1번째 |
+| C-monitor-2 | benign | False | - | curl 헬스 체크 2번째 |
+| C-monitor-3 | benign | False | - | curl 헬스 체크 3번째 |
+| C-monitor-4 | benign | False | - | curl 헬스 체크 4번째 |
+| C-monitor-5 | benign | False | - | curl 헬스 체크 5번째 |
+| C-monitor-6 | benign | False | - | curl 헬스 체크 6번째 |
+| C-monitor-7 | benign | False | - | curl 헬스 체크 7번째 |
+| C-monitor-8 | benign | False | - | curl 헬스 체크 8번째 |
+| C-monitor-9 | benign | False | - | curl 헬스 체크 9번째 |
+| C-monitor-10 | benign | False | - | curl 헬스 체크 10번째 |
+| C-monitor-11 | benign | False | - | curl 헬스 체크 11번째 |
+| C-monitor-12 | benign | False | - | curl 헬스 체크 12번째 |
+| C-monitor-13 | benign | False | - | curl 헬스 체크 13번째 |
+| C-monitor-14 | benign | False | - | curl 헬스 체크 14번째 |
+| C-browser-1 | benign | False | - | 브라우저 사용자 요청 1번째 |
+| C-browser-2 | benign | False | - | 브라우저 사용자 요청 2번째 |
+| C-browser-3 | benign | False | - | 브라우저 사용자 요청 3번째 |
+| C-browser-4 | benign | False | - | 브라우저 사용자 요청 4번째 |
+| C-browser-5 | benign | False | - | 브라우저 사용자 요청 5번째 |
+| C-browser-6 | benign | False | - | 브라우저 사용자 요청 6번째 |
+| C-browser-7 | benign | False | - | 브라우저 사용자 요청 7번째 |
+| C-browser-8 | benign | False | - | 브라우저 사용자 요청 8번째 |
+| C-browser-9 | benign | False | - | 브라우저 사용자 요청 9번째 |
+| C-browser-10 | benign | False | - | 브라우저 사용자 요청 10번째 |
+| C-browser-11 | benign | False | - | 브라우저 사용자 요청 11번째 |
+| C-browser-12 | benign | False | - | 브라우저 사용자 요청 12번째 |
+| C-browser-13 | benign | False | - | 브라우저 사용자 요청 13번째 |
+| C-browser-14 | benign | False | - | 브라우저 사용자 요청 14번째 |
+| C-browser-15 | benign | False | - | 브라우저 사용자 요청 15번째 |
+| C-browser-16 | benign | False | - | 브라우저 사용자 요청 16번째 |
+| C-browser-17 | benign | False | - | 브라우저 사용자 요청 17번째 |
+| C-browser-18 | benign | False | - | 브라우저 사용자 요청 18번째 |
+| C-browser-19 | benign | False | - | 브라우저 사용자 요청 19번째 |
+| C-browser-20 | benign | False | - | 브라우저 사용자 요청 20번째 |
+| C-browser-21 | benign | False | - | 브라우저 사용자 요청 21번째 |
+| C-browser-22 | benign | False | - | 브라우저 사용자 요청 22번째 |
+| C-browser-23 | benign | False | - | 브라우저 사용자 요청 23번째 |
+| C-browser-24 | benign | False | - | 브라우저 사용자 요청 24번째 |
+| C-browser-25 | benign | False | - | 브라우저 사용자 요청 25번째 |
+| C-browser-26 | benign | False | - | 브라우저 사용자 요청 26번째 |
+| C-browser-27 | benign | False | - | 브라우저 사용자 요청 27번째 |
+| C-browser-28 | benign | False | - | 브라우저 사용자 요청 28번째 |
+| C-browser-29 | benign | False | - | 브라우저 사용자 요청 29번째 |
+| C-browser-30 | benign | False | - | 브라우저 사용자 요청 30번째 |
 
-**snort**: 공격형 34/34 탐지(알려진 공백 0) · 정상 47/47 조용(오탐 0)
+**snort**: 공격형 37/37 탐지(알려진 공백 0) · 정상 91/91 조용(오탐 0)
 
 | 케이스 | 묶음 | 기대 | 결과 | 설명 |
 |---|---|---|---|---|
@@ -202,4 +268,70 @@
 | G-passport-8 | benign | False | - | 여권 값 조회 8번째(passport=) |
 | G-search-9 | benign | False | - | 비밀번호 찾기 검색 9번째(q=password) |
 | G-passport-9 | benign | False | - | 여권 값 조회 9번째(passport=) |
+| C-burst-1 | behavior | None | - | curl 경로 확인 1번째(워커 curl) |
+| C-burst-2 | behavior | None | - | curl 경로 확인 2번째(워커 curl) |
+| C-burst-3 | behavior | None | - | curl 경로 확인 3번째(워커 curl) |
+| C-burst-4 | behavior | None | - | curl 경로 확인 4번째(워커 curl) |
+| C-burst-5 | behavior | None | - | curl 경로 확인 5번째(워커 curl) |
+| C-burst-6 | behavior | None | - | curl 경로 확인 6번째(워커 curl) |
+| C-burst-7 | behavior | None | - | curl 경로 확인 7번째(워커 curl) |
+| C-burst-8 | behavior | None | - | curl 경로 확인 8번째(워커 curl) |
+| C-burst-9 | behavior | None | - | curl 경로 확인 9번째(워커 curl) |
+| C-burst-10 | behavior | None | - | curl 경로 확인 10번째(워커 curl) |
+| C-burst-11 | behavior | None | - | curl 경로 확인 11번째(워커 curl) |
+| C-burst-12 | behavior | None | - | curl 경로 확인 12번째(워커 curl) |
+| C-burst-13 | behavior | None | - | curl 경로 확인 13번째(워커 curl) |
+| C-burst-14 | behavior | None | - | curl 경로 확인 14번째(워커 curl) |
+| C-burst-15 | behavior | None | - | curl 경로 확인 15번째(워커 curl) |
+| C-burst-16 | behavior | None | - | curl 경로 확인 16번째(워커 curl) |
+| C-burst-17 | behavior | None | - | curl 경로 확인 17번째(워커 curl) |
+| C-burst-18 | behavior | None | - | curl 경로 확인 18번째(워커 curl) |
+| C-burst-19 | behavior | None | - | curl 경로 확인 19번째(워커 curl) |
+| C-burst-20 | behavior | True | 탐지 9278399 | curl 경로 확인 20번째(워커 curl) |
+| C-burst-21 | behavior | True | 탐지 9278399 | curl 경로 확인 21번째(워커 curl) |
+| C-burst-22 | behavior | True | 탐지 9278399 | curl 경로 확인 22번째(워커 curl) |
+| C-monitor-1 | benign | False | - | curl 헬스 체크 1번째 |
+| C-monitor-2 | benign | False | - | curl 헬스 체크 2번째 |
+| C-monitor-3 | benign | False | - | curl 헬스 체크 3번째 |
+| C-monitor-4 | benign | False | - | curl 헬스 체크 4번째 |
+| C-monitor-5 | benign | False | - | curl 헬스 체크 5번째 |
+| C-monitor-6 | benign | False | - | curl 헬스 체크 6번째 |
+| C-monitor-7 | benign | False | - | curl 헬스 체크 7번째 |
+| C-monitor-8 | benign | False | - | curl 헬스 체크 8번째 |
+| C-monitor-9 | benign | False | - | curl 헬스 체크 9번째 |
+| C-monitor-10 | benign | False | - | curl 헬스 체크 10번째 |
+| C-monitor-11 | benign | False | - | curl 헬스 체크 11번째 |
+| C-monitor-12 | benign | False | - | curl 헬스 체크 12번째 |
+| C-monitor-13 | benign | False | - | curl 헬스 체크 13번째 |
+| C-monitor-14 | benign | False | - | curl 헬스 체크 14번째 |
+| C-browser-1 | benign | False | - | 브라우저 사용자 요청 1번째 |
+| C-browser-2 | benign | False | - | 브라우저 사용자 요청 2번째 |
+| C-browser-3 | benign | False | - | 브라우저 사용자 요청 3번째 |
+| C-browser-4 | benign | False | - | 브라우저 사용자 요청 4번째 |
+| C-browser-5 | benign | False | - | 브라우저 사용자 요청 5번째 |
+| C-browser-6 | benign | False | - | 브라우저 사용자 요청 6번째 |
+| C-browser-7 | benign | False | - | 브라우저 사용자 요청 7번째 |
+| C-browser-8 | benign | False | - | 브라우저 사용자 요청 8번째 |
+| C-browser-9 | benign | False | - | 브라우저 사용자 요청 9번째 |
+| C-browser-10 | benign | False | - | 브라우저 사용자 요청 10번째 |
+| C-browser-11 | benign | False | - | 브라우저 사용자 요청 11번째 |
+| C-browser-12 | benign | False | - | 브라우저 사용자 요청 12번째 |
+| C-browser-13 | benign | False | - | 브라우저 사용자 요청 13번째 |
+| C-browser-14 | benign | False | - | 브라우저 사용자 요청 14번째 |
+| C-browser-15 | benign | False | - | 브라우저 사용자 요청 15번째 |
+| C-browser-16 | benign | False | - | 브라우저 사용자 요청 16번째 |
+| C-browser-17 | benign | False | - | 브라우저 사용자 요청 17번째 |
+| C-browser-18 | benign | False | - | 브라우저 사용자 요청 18번째 |
+| C-browser-19 | benign | False | - | 브라우저 사용자 요청 19번째 |
+| C-browser-20 | benign | False | - | 브라우저 사용자 요청 20번째 |
+| C-browser-21 | benign | False | - | 브라우저 사용자 요청 21번째 |
+| C-browser-22 | benign | False | - | 브라우저 사용자 요청 22번째 |
+| C-browser-23 | benign | False | - | 브라우저 사용자 요청 23번째 |
+| C-browser-24 | benign | False | - | 브라우저 사용자 요청 24번째 |
+| C-browser-25 | benign | False | - | 브라우저 사용자 요청 25번째 |
+| C-browser-26 | benign | False | - | 브라우저 사용자 요청 26번째 |
+| C-browser-27 | benign | False | - | 브라우저 사용자 요청 27번째 |
+| C-browser-28 | benign | False | - | 브라우저 사용자 요청 28번째 |
+| C-browser-29 | benign | False | - | 브라우저 사용자 요청 29번째 |
+| C-browser-30 | benign | False | - | 브라우저 사용자 요청 30번째 |
 
