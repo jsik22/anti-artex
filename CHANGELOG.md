@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v0.6.0 (2026-12-04)
+
+- 9278398 HUNT 추가: 쿼리 문자열로 비밀번호를 보내는 GET이 같은 출발지에서 30초 안에 7건 이상(`password=`·`passwd=`·`pass=`·`pwd=`). 자격 증명을 GET으로 받는 앱에서는 9278390(로그인 POST 연속)이 걸리지 않는다(2026-11-26 실험실 VulnerableApp). ARTEX 전용이 아닌 자동화 공격 일반 신호.
+- KQL 로그인 연속(`rules/logs/artex-hunt.kql` 2번)의 경로 정규식을 IDS 9278390과 같게 맞춤. 전에는 경로가 `/login`처럼 `/` 바로 뒤에서 시작해야 해, 공공 Spring(eGovFrame)의 `/uat/uia/actionLogin.do` 로그인 연속을 놓쳤다(실험실 egov 로그 9건 중 0건 → 9건). 11-23 대량 실행 결과는 그대로(탐지 같음, 정상 103개 출발지 오탐 0).
+- 시험: GET 로그인 연속 9건(7번째부터 탐지), 사람 GET 로그인 3건, `q=password` 검색 9건, `passport=` 값 9건 케이스 추가.
+- 문서: 공공 Spring 표적 실측 기록(docs/lab-spring-2026-11-26.md), README에 센서 위치(앞단 앞)와 WAS 로그 형식(Tomcat 기본 형식에는 UA 없음) 한계를 더함.
+
 ## v0.5.0 (2026-11-23)
 
 - 로그 사냥 룰 추가(`rules/logs/`): Sigma 상관 룰(UA 다양성, 도구 UA)과 KQL(UA 다양성, 로그인 연속, 도구 UA). 근거는 docs/lab-mock-2026-11-23.md.

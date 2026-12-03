@@ -9,9 +9,9 @@ WebLogs
 | summarize DistinctBrowserUA = dcount(UA), Requests = count() by SrcIp, bin(TimeGenerated, 60s)
 | where DistinctBrowserUA >= 4
 | order by DistinctBrowserUA desc;
-// 2) 30초 안 로그인 POST 7건 이상(IDS 9278390과 같은 기준)
+// 2) 30초 안 로그인 POST 7건 이상(IDS 9278390과 같은 기준·정규식). 경로 어디든 login·signin·auth(eGovFrame actionLogin.do 포함)
 WebLogs
-| where Method == "POST" and Path matches regex @"(?i)/(rest/user/login|login|signin|auth|session)"
+| where Method == "POST" and Path matches regex @"(?i)(log_?in|sign_?in|auth)"
 | summarize LoginPosts = count() by SrcIp, bin(TimeGenerated, 30s)
 | where LoginPosts >= 7;
 // 3) ARTEX 도구·포크 UA(IDS 9278301~11과 같은 내용)

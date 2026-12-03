@@ -51,19 +51,19 @@ ARTEX를 원본 소스에서 빌드해 인터넷과 분리된 실험실에서 �
 <tr><td nowrap><a href="iocs/"><code>iocs/</code></a></td><td>정제한 IOC(지금 상태와 권고 조치 포함)</td></tr>
 <tr><td nowrap><code>tests/</code></td><td>회귀 시험 <code>run.sh</code>, 캡처 비교 <code>replay_compare.sh</code>, 분석 <code>rhythm.py</code>·<code>streams.py</code>·<code>score_sources.py</code>, 합성 케이스 <code>shape_fixtures.py</code></td></tr>
 <tr><td nowrap><code>docs/fingerprints.md</code></td><td>트래픽 지문과 근거</td></tr>
-<tr><td nowrap><code>docs/lab-mock-*.md</code></td><td>실험실 실측 기록</td></tr>
+<tr><td nowrap><code>docs/lab-*.md</code></td><td>실험실 실측 기록</td></tr>
 <tr><td nowrap><code>docs/forks-2026-11-21.json</code></td><td>포크 비교</td></tr>
 </table>
 
-## 룰 (v0.5.0)
+## 룰 (v0.6.0)
 
-> **최근 업데이트(2026-11-23, v0.5.0)**: 헤더 순서가 남지 않는 웹 접근 로그에서 쓰는 사냥 룰(Sigma·KQL)을 더했다. IDS 룰(Snort 3·Suricata) 동작은 v0.4.1과 같다. 지난 변경은 [CHANGELOG](CHANGELOG.md).
+> **최근 업데이트(2026-12-04, v0.6.0)**: 공공 Spring 표적 실측을 반영했다. 자격 증명을 GET 쿼리로 받는 앱의 로그인 연속을 보는 9278398을 더했고, KQL 로그인 연속이 eGovFrame 로그인 경로를 놓치던 정규식을 IDS와 같게 고쳤다. 지난 변경은 [CHANGELOG](CHANGELOG.md).
 
 <table>
 <tr><th nowrap>파일</th><th nowrap>엔진</th><th>최근 업데이트&#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; </th></tr>
-<tr><td nowrap><a href="rules/suricata/anti-artex.rules">rules/suricata/anti-artex.rules</a></td><td nowrap>Suricata 7</td><td>2026-11-23, <a href="https://github.com/jsik22/anti-artex/releases/tag/v0.5.0">v0.5.0</a></td></tr>
-<tr><td nowrap><a href="rules/snort3/anti-artex.rules">rules/snort3/anti-artex.rules</a></td><td nowrap>Snort 3</td><td>2026-11-23, <a href="https://github.com/jsik22/anti-artex/releases/tag/v0.5.0">v0.5.0</a></td></tr>
-<tr><td nowrap><a href="rules/logs/">rules/logs/</a></td><td nowrap>Sigma·KQL</td><td>2026-11-23, <a href="https://github.com/jsik22/anti-artex/releases/tag/v0.5.0">v0.5.0</a></td></tr>
+<tr><td nowrap><a href="rules/suricata/anti-artex.rules">rules/suricata/anti-artex.rules</a></td><td nowrap>Suricata 7</td><td>2026-12-04, <a href="https://github.com/jsik22/anti-artex/releases/tag/v0.6.0">v0.6.0</a></td></tr>
+<tr><td nowrap><a href="rules/snort3/anti-artex.rules">rules/snort3/anti-artex.rules</a></td><td nowrap>Snort 3</td><td>2026-12-04, <a href="https://github.com/jsik22/anti-artex/releases/tag/v0.6.0">v0.6.0</a></td></tr>
+<tr><td nowrap><a href="rules/logs/">rules/logs/</a></td><td nowrap>Sigma·KQL</td><td>2026-12-04, <a href="https://github.com/jsik22/anti-artex/releases/tag/v0.6.0">v0.6.0</a></td></tr>
 </table>
 
 룰 파일은 버전마다 [릴리스](https://github.com/jsik22/anti-artex/releases)에도 올린다(파일 이름에 버전을 붙임).
@@ -80,6 +80,7 @@ ARTEX를 원본 소스에서 빌드해 인터넷과 분리된 실험실에서 �
 <tr><td nowrap>9278308</td><td>POLICY: 포크 자가 업데이트 UA</td><td>포크 비교</td></tr>
 <tr><td nowrap>9278309~11</td><td>포크 정찰 UA(YCode-recon, prtseek, Artifex-ct-subs)</td><td>포크 비교</td></tr>
 <tr><td nowrap>9278390</td><td>HUNT: 같은 출발지의 로그인 POST 30초 안 7건 이상</td><td>실험실 실측</td></tr>
+<tr><td nowrap>9278398</td><td>HUNT: 같은 출발지의 비밀번호 쿼리 GET 30초 안 7건 이상</td><td>공공 Spring 실측</td></tr>
 <tr><td nowrap>9278394</td><td>HUNT: 브라우저 UA + Go 기본 헤더 모양(UA만 바꾼 포크)</td><td>실험실 실측·포크 비교</td></tr>
 <tr><td nowrap>9278395</td><td>HUNT: 브라우저 UA + Python urllib 헤더 모양(UA만 바꾼 포크)</td><td>실험실 실측·포크 비교</td></tr>
 <tr><td nowrap>9278396</td><td>HUNT: 브라우저 UA + Go 헤더 모양 + <code>Connection: close</code></td><td>최신 변형 실측</td></tr>
@@ -92,7 +93,7 @@ ARTEX를 원본 소스에서 빌드해 인터넷과 분리된 실험실에서 �
 - **POLICY(9278304·08)**: 내부망 ARTEX 콘솔의 자가 업데이트 흔적이다. 승인되지 않은 ARTEX가 내부에 있는지 본다.
 - **백도어 이미지(9278305)**: 백도어가 든 Docker 이미지로 띄운 콘솔에 들어오는 로그인 명령이다. 내부 ARTEX 콘솔이 남에게 장악당하는 시도를 본다.
 - **포크 UA(9278306~11)**: 포크가 자기 이름으로 바꾼 UA다(포크 34개 비교).
-- **로그인 연속(9278390, HUNT)**: 워커가 curl로 보내는 로그인 변형 반복이다. ARTEX 전용이 아닌 자동화 공격 일반 신호라 단독으로 ARTEX라고 판단하지 않는다.
+- **로그인 연속(9278390·98, HUNT)**: 워커가 curl로 보내는 로그인 변형 반복이다. 9278390은 로그인 경로 POST, 9278398은 쿼리 문자열로 비밀번호를 보내는 GET(`password=`·`passwd=`·`pass=`·`pwd=`)을 센다. ARTEX 전용이 아닌 자동화 공격 일반 신호라 단독으로 ARTEX라고 판단하지 않는다.
 - **브라우저 위장(9278394·95·96, HUNT)**: UA만 브라우저로 바꾼 변형을 잡는다. UA는 바꿔도 요청을 보내는 Go·Python 클라이언트의 헤더 모양은 그대로다. 원 개발자 계열 v0.3.30은 도구 UA를 브라우저 UA 20개 중 하나로 무작위로 바꾸는데, 실측에서 ARTEX 도구 요청을 모두 잡았다. 9278396은 v0.7.0 WebFetch와 기록 프록시가 다시 쓴 요청의 모양이다. 브라우저 UA를 흉내 내는 다른 수집기(httpx·katana 등)도 걸린다.
 - **기록 프록시 누출(9278397, HUNT)**: ARTEX의 기록 프록시(traffic_capture)를 켜면 셸 도구 요청에 프록시용 `Proxy-Connection` 헤더가 남아 표적까지 간다. UA와 무관하다. 오래된 프록시가 같은 헤더를 흘리는 경우가 있어 사냥용이다.
 
@@ -105,12 +106,15 @@ sid는 지역 룰 범위로 임의로 붙인 값이니 환경에 맞게 바꾼�
 3. **실험실 실측(v0.3.0)**: 가짜 모델로 ARTEX를 돌려 실제 트래픽을 캡처하고, 공개 룰 묶음과 이 저장소 룰을 함께 돌렸다. 공개 룰이 놓친 워커 curl 공격과 UA를 바꾼 포크를 겨냥해 룰을 더했다. 실패한 후보(404 급증, 브라우저 헤더 유무)는 `rules/draft/`와 실측 기록에 남겼다.
 4. **최신 변형 실측(v0.4.0)**: 현장에서 쓰이는 최신 변형 두 계열(영문 재배포판 v0.7.0, 원 개발자 계열 v0.3.30)을 빌드해 같은 방식으로 쟀다([실측 기록](docs/lab-mock-2026-11-22.md)). 소음 조절, 기록 프록시, 이미지에 든 스캐너·헤드리스 브라우저 트래픽도 캡처했다.
 5. **대량 실행(v0.5.0)**: 대본을 무작위로 조합해 ARTEX를 112회 돌리고, 정상 트래픽 출발지 103개와 함께 행동 신호를 평가했다([실측 기록](docs/lab-mock-2026-11-23.md)). 결과로 로그 사냥 룰을 더했다.
-6. **회귀 시험**: 버전마다 합성 pcap 시험을 통과해야 올린다.
+6. **공공 Spring 표적(v0.6.0)**: VulnerableApp과 전자정부 표준프레임워크(eGovFrame) 구성에서 센서 위치·로그 형식별로 쟀다([실측 기록](docs/lab-spring-2026-11-26.md)). GET 로그인 연속 룰을 더하고 KQL 정규식을 고쳤다.
+7. **회귀 시험**: 버전마다 합성 pcap 시험을 통과해야 올린다.
 
 ### 알려진 한계
 
 - 모델이 ARTEX 도구 대신 curl·Python만 쓰면 ARTEX 고유 신호가 사라진다. 그때는 일반 웹 공격 탐지(페이로드 룰, WAF)의 영역이다.
 - 헤더 모양 룰은 암호화된 HTTPS에서는 보이지 않는다. TLS를 푸는 지점(WAF, 리버스 프록시, 복호 센서)에 둔다.
+- 헤더 모양 룰은 앞단(WebtoB·Apache·L7) 뒤에서는 사라진다. 앞단이 요청을 다시 만들기 때문이다(공공 Spring 실측). 센서는 앞단 앞에 둔다.
+- Tomcat 기본 접근 로그에는 UA가 없고 출발지가 앞단 IP 하나로 합쳐진다. 로그 룰은 앞단 웹 서버 로그나 원 출발지를 남기는 WAS 로그(`RemoteIpValve`)에서 돌린다.
 - UA 룰은 UA를 바꾸면 놓친다. 원 개발자 계열 v0.3.30은 기본값으로 무작위 브라우저 UA를 쓴다(실측).
 
 ### 회귀 시험
@@ -122,7 +126,7 @@ bash tests/run.sh RESULTS.md
 - [`tests/fixtures.py`](tests/fixtures.py)가 합성 pcap을 만든다(문서용 주소, 네트워크 전송 없음). 소스·포크에서 옮긴 요청 모양, 실측 헤더 모양, 다른 출발지의 로그인 연속, 정상 대조 케이스가 들어 있다.
 - Suricata(`jasonish/suricata:7.0`)와 Snort 3(`ciscotalos/snort3`) 컨테이너를 `--network none`으로 돌려 문법 검사와 pcap 실행을 하고, [`tests/score.py`](tests/score.py)가 채점한다.
 - 통과 기준: 공격형 케이스를 모두 잡고(알려진 공백 제외) 정상 케이스 오탐 0. Suricata는 단일 스레드로 돌린다(여러 스레드로 pcap을 재생하면 연속 횟수 룰의 결과가 흔들린다).
-- 최근 결과: [`RESULTS.md`](RESULTS.md). v0.5.0은 두 엔진 모두 공격형 31/31, 정상 26/26(오탐 0).
+- 최근 결과: [`RESULTS.md`](RESULTS.md). v0.6.0은 두 엔진 모두 공격형 34/34, 정상 47/47(오탐 0).
 
 ### 공개 묶음과 비교
 
@@ -149,7 +153,7 @@ bash tests/run.sh RESULTS.md
 <table>
 <tr><th nowrap>룰</th><th>찾는 것&#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; </th></tr>
 <tr><td nowrap>UA 다양성</td><td>한 출발지가 60초 안에 서로 다른 브라우저 UA를 4개 이상 쓴다. 요청마다 UA를 무작위로 바꾸는 계열</td></tr>
-<tr><td nowrap>로그인 연속</td><td>한 출발지가 30초 안에 로그인 경로로 POST를 7건 이상 보낸다(IDS 9278390과 같은 기준, KQL)</td></tr>
+<tr><td nowrap>로그인 연속</td><td>한 출발지가 30초 안에 로그인 경로(경로 어디든 login·signin·auth)로 POST를 7건 이상 보낸다(IDS 9278390과 같은 기준·정규식, KQL)</td></tr>
 <tr><td nowrap>도구 UA</td><td>ARTEX 도구·포크 UA(IDS 9278301~11과 같은 내용)</td></tr>
 </table>
 

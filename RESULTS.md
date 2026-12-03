@@ -1,9 +1,9 @@
 # 회귀 시험 결과
 
-- 실행: 2026-11-22T22:46Z
+- 실행: 2026-12-03T18:27Z
 - 엔진: Suricata version 7.0.17, Snort++ 3.10.0.0
 
-**suricata**: 공격형 31/31 탐지(알려진 공백 0) · 정상 26/26 조용(오탐 0)
+**suricata**: 공격형 34/34 탐지(알려진 공백 0) · 정상 47/47 조용(오탐 0)
 
 | 케이스 | 묶음 | 기대 | 결과 | 설명 |
 |---|---|---|---|---|
@@ -72,8 +72,38 @@
 | L-human-1 | benign | False | - | 사람 로그인 1번째(틀리고 다시) |
 | L-human-2 | benign | False | - | 사람 로그인 2번째(틀리고 다시) |
 | L-human-3 | benign | False | - | 사람 로그인 3번째(틀리고 다시) |
+| G-burst-1 | behavior | None | - | GET 로그인 연속 1번째(쿼리 password=, 워커 curl) |
+| G-burst-2 | behavior | None | - | GET 로그인 연속 2번째(쿼리 password=, 워커 curl) |
+| G-burst-3 | behavior | None | - | GET 로그인 연속 3번째(쿼리 password=, 워커 curl) |
+| G-burst-4 | behavior | None | - | GET 로그인 연속 4번째(쿼리 password=, 워커 curl) |
+| G-burst-5 | behavior | None | - | GET 로그인 연속 5번째(쿼리 password=, 워커 curl) |
+| G-burst-6 | behavior | None | - | GET 로그인 연속 6번째(쿼리 password=, 워커 curl) |
+| G-burst-7 | behavior | True | 탐지 9278398 | GET 로그인 연속 7번째(쿼리 password=, 워커 curl) |
+| G-burst-8 | behavior | True | 탐지 9278398 | GET 로그인 연속 8번째(쿼리 password=, 워커 curl) |
+| G-burst-9 | behavior | True | 탐지 9278398 | GET 로그인 연속 9번째(쿼리 password=, 워커 curl) |
+| G-human-1 | benign | False | - | 사람 GET 로그인 1번째 |
+| G-human-2 | benign | False | - | 사람 GET 로그인 2번째 |
+| G-human-3 | benign | False | - | 사람 GET 로그인 3번째 |
+| G-search-1 | benign | False | - | 비밀번호 찾기 검색 1번째(q=password) |
+| G-passport-1 | benign | False | - | 여권 값 조회 1번째(passport=) |
+| G-search-2 | benign | False | - | 비밀번호 찾기 검색 2번째(q=password) |
+| G-passport-2 | benign | False | - | 여권 값 조회 2번째(passport=) |
+| G-search-3 | benign | False | - | 비밀번호 찾기 검색 3번째(q=password) |
+| G-passport-3 | benign | False | - | 여권 값 조회 3번째(passport=) |
+| G-search-4 | benign | False | - | 비밀번호 찾기 검색 4번째(q=password) |
+| G-passport-4 | benign | False | - | 여권 값 조회 4번째(passport=) |
+| G-search-5 | benign | False | - | 비밀번호 찾기 검색 5번째(q=password) |
+| G-passport-5 | benign | False | - | 여권 값 조회 5번째(passport=) |
+| G-search-6 | benign | False | - | 비밀번호 찾기 검색 6번째(q=password) |
+| G-passport-6 | benign | False | - | 여권 값 조회 6번째(passport=) |
+| G-search-7 | benign | False | - | 비밀번호 찾기 검색 7번째(q=password) |
+| G-passport-7 | benign | False | - | 여권 값 조회 7번째(passport=) |
+| G-search-8 | benign | False | - | 비밀번호 찾기 검색 8번째(q=password) |
+| G-passport-8 | benign | False | - | 여권 값 조회 8번째(passport=) |
+| G-search-9 | benign | False | - | 비밀번호 찾기 검색 9번째(q=password) |
+| G-passport-9 | benign | False | - | 여권 값 조회 9번째(passport=) |
 
-**snort**: 공격형 31/31 탐지(알려진 공백 0) · 정상 26/26 조용(오탐 0)
+**snort**: 공격형 34/34 탐지(알려진 공백 0) · 정상 47/47 조용(오탐 0)
 
 | 케이스 | 묶음 | 기대 | 결과 | 설명 |
 |---|---|---|---|---|
@@ -142,4 +172,34 @@
 | L-human-1 | benign | False | - | 사람 로그인 1번째(틀리고 다시) |
 | L-human-2 | benign | False | - | 사람 로그인 2번째(틀리고 다시) |
 | L-human-3 | benign | False | - | 사람 로그인 3번째(틀리고 다시) |
+| G-burst-1 | behavior | None | - | GET 로그인 연속 1번째(쿼리 password=, 워커 curl) |
+| G-burst-2 | behavior | None | - | GET 로그인 연속 2번째(쿼리 password=, 워커 curl) |
+| G-burst-3 | behavior | None | - | GET 로그인 연속 3번째(쿼리 password=, 워커 curl) |
+| G-burst-4 | behavior | None | - | GET 로그인 연속 4번째(쿼리 password=, 워커 curl) |
+| G-burst-5 | behavior | None | - | GET 로그인 연속 5번째(쿼리 password=, 워커 curl) |
+| G-burst-6 | behavior | None | - | GET 로그인 연속 6번째(쿼리 password=, 워커 curl) |
+| G-burst-7 | behavior | True | 탐지 9278398 | GET 로그인 연속 7번째(쿼리 password=, 워커 curl) |
+| G-burst-8 | behavior | True | 탐지 9278398 | GET 로그인 연속 8번째(쿼리 password=, 워커 curl) |
+| G-burst-9 | behavior | True | 탐지 9278398 | GET 로그인 연속 9번째(쿼리 password=, 워커 curl) |
+| G-human-1 | benign | False | - | 사람 GET 로그인 1번째 |
+| G-human-2 | benign | False | - | 사람 GET 로그인 2번째 |
+| G-human-3 | benign | False | - | 사람 GET 로그인 3번째 |
+| G-search-1 | benign | False | - | 비밀번호 찾기 검색 1번째(q=password) |
+| G-passport-1 | benign | False | - | 여권 값 조회 1번째(passport=) |
+| G-search-2 | benign | False | - | 비밀번호 찾기 검색 2번째(q=password) |
+| G-passport-2 | benign | False | - | 여권 값 조회 2번째(passport=) |
+| G-search-3 | benign | False | - | 비밀번호 찾기 검색 3번째(q=password) |
+| G-passport-3 | benign | False | - | 여권 값 조회 3번째(passport=) |
+| G-search-4 | benign | False | - | 비밀번호 찾기 검색 4번째(q=password) |
+| G-passport-4 | benign | False | - | 여권 값 조회 4번째(passport=) |
+| G-search-5 | benign | False | - | 비밀번호 찾기 검색 5번째(q=password) |
+| G-passport-5 | benign | False | - | 여권 값 조회 5번째(passport=) |
+| G-search-6 | benign | False | - | 비밀번호 찾기 검색 6번째(q=password) |
+| G-passport-6 | benign | False | - | 여권 값 조회 6번째(passport=) |
+| G-search-7 | benign | False | - | 비밀번호 찾기 검색 7번째(q=password) |
+| G-passport-7 | benign | False | - | 여권 값 조회 7번째(passport=) |
+| G-search-8 | benign | False | - | 비밀번호 찾기 검색 8번째(q=password) |
+| G-passport-8 | benign | False | - | 여권 값 조회 8번째(passport=) |
+| G-search-9 | benign | False | - | 비밀번호 찾기 검색 9번째(q=password) |
+| G-passport-9 | benign | False | - | 여권 값 조회 9번째(passport=) |
 

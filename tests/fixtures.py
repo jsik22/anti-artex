@@ -120,6 +120,16 @@ def main(out_pcap, out_index, extra=True):
     for k in (range(1, 4) if extra else ()):
         body = json.dumps({"email": "user@example.test", "password": f"typo{k}"})
         cases.append((f"L-human-{k}", "benign", False, f"사람 로그인 {k}번째(틀리고 다시)", req("POST", "/rest/user/login", BROWSER, JSON, body), "192.0.2.30"))
+    # GET 로그인 연속(9278398, 2026-12-04): 자격 증명을 쿼리 문자열로 받는 앱(실험실 VulnerableApp 모양). 30초 안 9건 → 7번째부터 탐지.
+    # 정상: 사람 GET 로그인 3건, 비밀번호 찾기 검색어(q=password), passport= 값 연속은 걸리지 않아야 한다.
+    for k in (range(1, 10) if extra else ()):
+        cases.append((f"G-burst-{k}", "behavior", True if k >= 7 else None, f"GET 로그인 연속 {k}번째(쿼리 password=, 워커 curl)",
+                      req("GET", f"/AuthenticationVulnerability/LEVEL_1?username=admin&password=guess{k}", "curl/7.88.1"), "192.0.2.40"))
+    for k in (range(1, 4) if extra else ()):
+        cases.append((f"G-human-{k}", "benign", False, f"사람 GET 로그인 {k}번째", req("GET", f"/login?user=u&pwd=typo{k}", BROWSER), "192.0.2.50"))
+    for k in (range(1, 10) if extra else ()):
+        cases.append((f"G-search-{k}", "benign", False, f"비밀번호 찾기 검색 {k}번째(q=password)", req("GET", f"/search?q=password+reset+{k}", BROWSER), "192.0.2.60"))
+        cases.append((f"G-passport-{k}", "benign", False, f"여권 값 조회 {k}번째(passport=)", req("GET", f"/visa?passport=M{k:07d}", "curl/7.88.1"), "192.0.2.61"))
     for n, case in enumerate(cases):
         cid, group, expect, desc, request = case[:5]
         cli = case[5] if len(case) > 5 else "192.0.2.10"
