@@ -8,7 +8,7 @@
 - KQL 로그인 연속(`rules/logs/artex-hunt.kql` 2번)의 경로 정규식을 IDS 9278390과 같게 맞춤. 전에는 경로가 `/login`처럼 `/` 바로 뒤에서 시작해야 해, 공공 Spring(eGovFrame)의 `/uat/uia/actionLogin.do` 로그인 연속을 놓쳤다(실험실 egov 로그 9건 중 0건 → 9건). 11-23 대량 실행 결과는 그대로(탐지 같음, 정상 103개 출발지 오탐 0).
 - 시험: GET 로그인 연속 9건(7번째부터 탐지), 사람 GET 로그인 3건, `q=password` 검색 9건, `passport=` 값 9건 케이스 추가.
 - 시험: curl 경로 확인 22건(20번째부터 탐지), curl 헬스 체크 14건, 브라우저 사용자 30건 케이스 추가.
-- 문서: 워커 curl 정찰 실측 기록(docs/lab-mock-2026-12-04.md), 공공 Spring 표적 실측 기록(docs/lab-spring-2026-11-26.md), README에 센서 위치(앞단 앞)와 WAS 로그 형식(Tomcat 기본 형식에는 UA 없음) 한계를 더함.
+- 문서: 워커 curl 정찰 실측 기록(docs/lab-mock-2026-12-04.md)(HeadlessChrome·도구 혼합은 CI 러너 정상 트래픽 6회에서 모두 걸려 룰로 쓰지 않음), 공공 Spring 표적 실측 기록(docs/lab-spring-2026-11-26.md), README에 센서 위치(앞단 앞)와 WAS 로그 형식(Tomcat 기본 형식에는 UA 없음) 한계를 더함.
 
 ## v0.5.0 (2026-11-23)
 
