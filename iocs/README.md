@@ -2,16 +2,16 @@
 
 공개 보고서에 나온 ARTEX 관련 IOC를 원문과 다시 대조하고, 지표마다 지금 상태와 권고 조치를 붙였다.
 
-> TLP:CLEAR. 기준일 2026-12-05. IP는 재할당될 수 있으니 차단 전에 자기 환경의 로그·문맥과 함께 확인한다.
+> TLP:CLEAR. 기준일 2026-12-07. IP는 재할당될 수 있으니 차단 전에 자기 환경의 로그·문맥과 함께 확인한다.
 
 ## 파일
 
-[`artex-iocs.csv`](artex-iocs.csv): 지표 152개(IPv4 71, User-Agent 42, 도메인 17, 컨테이너 이미지 9, Azure 앱 ID 8, 파일 해시 4, TLS 인증서 지문 1).
+[`artex-iocs.csv`](artex-iocs.csv): 지표 156개(IPv4 73, User-Agent 42, 도메인 17, 컨테이너 이미지 9, Azure 앱 ID 8, 파일 해시 5, 파일 해시(SHA-1) 1, TLS 인증서 지문 1).
 
 <table>
 <tr><th nowrap>열</th><th>뜻&#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; </th></tr>
 <tr><td nowrap>indicator</td><td>지표 값</td></tr>
-<tr><td nowrap>type</td><td><code>ipv4</code>, <code>domain</code>, <code>container-image</code>, <code>azure-app-id</code>, <code>sha256</code>, <code>tls-cert-sha256</code>, <code>user-agent</code></td></tr>
+<tr><td nowrap>type</td><td><code>ipv4</code>, <code>domain</code>, <code>container-image</code>, <code>azure-app-id</code>, <code>sha256</code>, <code>sha1</code>, <code>tls-cert-sha256</code>, <code>user-agent</code></td></tr>
 <tr><td nowrap>status_YYYY-MM-DD</td><td>기준일의 상태. IP는 제3자 색인(Shodan InternetDB)의 최근 관측 여부, 도메인은 공개 리졸버 해석 결과, UA는 빈칸</td></tr>
 <tr><td nowrap>recommendation</td><td>권고 조치(아래 표)</td></tr>
 <tr><td nowrap>sources</td><td>지표가 나온 보고서. "MalwareMustDie 목록 경유"는 원문에서 확인하지 못하고 MMD-072-2026 IOC 목록으로 확인한 것</td></tr>
@@ -70,6 +70,7 @@
 <tr><td nowrap>Microsoft</td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">storm 0940 uses artex agentic ai connectwise supply chain compromise</a></td></tr>
 <tr><td nowrap>Microsoft</td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/">artex abuse expands as cybercriminals target financial sector</a></td></tr>
 <tr><td nowrap>SentinelOne</td><td><a href="https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/">artex unmasked the rise of ai powered artex in cybercrime espionage</a></td></tr>
+<tr><td nowrap>Sophos</td><td><a href="https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign">backstage at an artex financial campaign</a></td></tr>
 <tr><td nowrap>The Hacker News</td><td><a href="https://thehackernews.com/2026/11/backdoored-docker-image-for-artex-ai.html">backdoored docker image for artex ai.html</a></td></tr>
 <tr><td nowrap>Unit 42</td><td><a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/">artex and ai powered red teaming tools</a></td></tr>
 <tr><td nowrap>Wiz</td><td><a href="https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors">artex in the wild storm 0940 expands targeting of it and software vend</a></td></tr>
