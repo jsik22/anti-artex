@@ -70,6 +70,7 @@
 <tr><td nowrap>JPCERT/CC</td><td><a href="https://www.jpcert.or.jp/at/2026/at260030.html">at260030.html</a></td></tr>
 <tr><td nowrap>Microsoft</td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/">storm 0940 uses artex agentic ai connectwise supply chain compromise</a></td></tr>
 <tr><td nowrap>Microsoft</td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/">artex abuse expands as cybercriminals target financial sector</a></td></tr>
+<tr><td nowrap>Microsoft</td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">what defenders need to know artex agentic ai framework threat actors a</a></td></tr>
 <tr><td nowrap>SentinelOne</td><td><a href="https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/">artex unmasked the rise of ai powered artex in cybercrime espionage</a></td></tr>
 <tr><td nowrap>Sophos</td><td><a href="https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign">backstage at an artex financial campaign</a></td></tr>
 <tr><td nowrap>The Hacker News</td><td><a href="https://thehackernews.com/2026/11/backdoored-docker-image-for-artex-ai.html">backdoored docker image for artex ai.html</a></td></tr>

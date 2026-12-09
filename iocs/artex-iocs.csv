@@ -139,7 +139,7 @@ Python-urllib/3.12,user-agent,,단독 판단 금지(일반 도구 UA),Huntress; 
 Python-urllib/3.14,user-agent,,단독 판단 금지(일반 도구 UA),Eye Security,
 ReconProbe/1.0,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,
 artex-audit/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
-artex-enrich/1.0,user-agent,,사냥(로그 대조),BleepingComputer,
+artex-enrich/1.0,user-agent,,사냥(로그 대조),BleepingComputer; Microsoft,
 artex-i21861-canary,user-agent,,사냥(로그 대조),Datadog Security Labs,
 artex-pentest/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
 artex-readonly/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
@@ -148,7 +148,7 @@ artex-verify/1.0,user-agent,,사냥(로그 대조),Datadog Security Labs,
 azure-toolkit/1.0,user-agent,,단독 판단 금지(일반 도구 UA),Microsoft,
 bitrise-pentest-probe/1.0 (authorized read-only),user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(159회). 표적 이름이 들어간다 — <표적>-pentest-probe (2026-12-01 Bitrise IOC CSV에서 추가)
 curl/7.88.1,user-agent,,단독 판단 금지(일반 도구 UA),Huntress; JPCERT/CC,
-norma/0.4,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,
+norma/0.4,user-agent,,단독 판단 금지(일반 도구 UA),Microsoft; Wiz,
 os/linux#6.8.0-147-generic,user-agent,,단독 판단 금지(일반 도구 UA),Wiz,UA 안의 부분 문자열
 pentest-probe-i5938/1.0,user-agent,,사냥(로그 대조),Bitrise,"Bitrise 스캐너 UA(12,813회). 숫자는 반복 번호라 표적마다 다르다 — pentest-probe-i 접두로 찾는다 (2026-12-01 Bitrise IOC CSV에서 추가)"
 pentest-probe-readonly/1.0 (authorized read-only baseline),user-agent,,사냥(로그 대조),Bitrise,Bitrise 스캐너 UA(76회) (2026-12-01 Bitrise IOC CSV에서 추가)
