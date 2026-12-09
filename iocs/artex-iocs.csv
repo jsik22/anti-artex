@@ -83,7 +83,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 23.248.226.252,ipv4,최근 관측 없음,기록용(최근 관측 없음),Zscaler,
 23.248.226.253,ipv4,최근 관측 없음,기록용(최근 관측 없음),Zscaler,
 23.248.226.254,ipv4,최근 관측 없음,기록용(최근 관측 없음),Zscaler,
-23.248.249.90,ipv4,최근 관측 있음,기록용(최근 관측 없음),CrowdStrike; SentinelOne,
+23.248.249.90,ipv4,최근 관측 있음,기록용(판정 보류 중),CrowdStrike; SentinelOne,
 31.56.206.187,ipv4,최근 관측 없음,기록용(최근 관측 없음),JPCERT/CC,
 31.59.92.155,ipv4,최근 관측 있음,사냥(로그 대조),JPCERT/CC,
 31.76.91.2,ipv4,,차단 금지: CDN(cdn77) 호스트명(2026-11-21),JPCERT/CC,

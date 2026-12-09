@@ -23,6 +23,7 @@
 <tr><td nowrap>차단 검토</td><td>지금도 해석되는 도메인. 차단을 검토한다</td></tr>
 <tr><td nowrap>사냥(로그 대조)</td><td>최근 관측이 있는 지표, ARTEX·포크 고유 User-Agent. 과거 로그와 대조한다</td></tr>
 <tr><td nowrap>기록용</td><td>최근 관측이 없거나 해석되지 않는 지표. 과거 로그 대조용으로만 쓴다</td></tr>
+<tr><td nowrap>(판정 보류 중)</td><td>관측 상태가 바뀐 첫날이라 괄호 앞 판정을 그대로 둔 지표. 다음 날도 같으면 판정을 바꾼다</td></tr>
 <tr><td nowrap>도메인만 차단</td><td>CDN 뒤에 있는 도메인. IP로 막으면 무관한 서비스까지 막힌다</td></tr>
 <tr><td nowrap>차단 금지, 사냥 전용</td><td>정상 서비스(위치 조회, 웹훅, OAST). 막지 말고 서버에서 나가는 연결을 찾는 데 쓴다</td></tr>
 <tr><td nowrap>단독 판단 금지</td><td>정상 도구·라이브러리·브라우저도 쓰는 User-Agent. 다른 지표와 함께 볼 때만 쓴다</td></tr>
