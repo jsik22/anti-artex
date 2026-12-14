@@ -100,7 +100,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 130.94.124.202,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 130.94.29.151,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 130.94.31.156,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-130.94.31.86,ipv4,최근 관측 있음,사냥(로그 대조),Hunt.io; SentinelOne; StealthMole(artex.mole-lab.org),
+130.94.31.86,ipv4,최근 관측 있음,사냥(로그 대조),Hunt.io; SentinelOne; StealthMole(artex.mole-lab.org),2026-12-15 InternetDB·Censys(12-13~14)에서 호스트는 보이나 ARTEX 콘솔 지문(8787·콘솔 제목)은 없음
 130.94.40.86,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Open directory. 노출만으로 공격 의도를 단정하지 않음
 130.94.41.76,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 C2 / tunnel. 노출만으로 공격 의도를 단정하지 않음
 130.94.42.120,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
