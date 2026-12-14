@@ -6,7 +6,7 @@
 
 ## 파일
 
-[`artex-iocs.csv`](artex-iocs.csv): 지표 157개(IPv4 74, User-Agent 42, 도메인 17, 컨테이너 이미지 9, Azure 앱 ID 8, 파일 해시(SHA-256) 5, 파일 해시(SHA-1) 1, TLS 인증서 지문 1).
+[`artex-iocs.csv`](artex-iocs.csv): 지표 971개(IPv4 886, User-Agent 42, 도메인 17, 컨테이너 이미지 9, Azure 앱 ID 8, 파일 해시(SHA-256) 5, 파일 해시(SHA-1) 3, TLS 인증서 지문 1).
 
 <table>
 <tr><th nowrap>열</th><th>뜻&#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; &#12288; </th></tr>
@@ -33,7 +33,7 @@
 
 ## 싣지 않은 것
 
-- **지금 ARTEX 콘솔이 열려 있는 IP 8개**: 공개하면 다른 사람이 콘솔을 가로챌 수 있어 뺐다. 기본 포트(8787)가 아닌 콘솔은 추적 사이트 관측(offensive.agency, data by ONYPHE)으로 센다.
+- **지금 ARTEX 콘솔이 열려 있는 IP 1766개**: 공개하면 다른 사람이 콘솔을 가로챌 수 있어 뺐다. 기본 포트(8787)가 아닌 콘솔은 추적 사이트 관측(offensive.agency, data by ONYPHE)으로 센다. StealthMole 대시보드 사본에서는 자료 기준일 전 14일 안에 콘솔이 보인 IP를 열린 것으로 센다.
 - **공개 보고서에 없는 지표**: 공개 도메인을 따라가 새로 찾은 IP 등. 도메인이 지금 가리키는 IP 값도 싣지 않는다.
 - **ARTEX가 아닌 사례의 지표**: 같은 보고서 안의 다른 공격 사례(예: JPCERT/CC 경보의 ARTEX 외 사례), 위치 설명용 네트워크 대역, 보고서 사이트 자체의 도메인.
 
@@ -73,9 +73,14 @@
 <tr><td nowrap>Microsoft</td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">what defenders need to know artex agentic ai framework threat actors a</a></td></tr>
 <tr><td nowrap>SentinelOne</td><td><a href="https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/">artex unmasked the rise of ai powered artex in cybercrime espionage</a></td></tr>
 <tr><td nowrap>Sophos</td><td><a href="https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign">backstage at an artex financial campaign</a></td></tr>
+<tr><td nowrap>Sophos</td><td><a href="https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys">nemesiis exploitation targets asp net machine keys</a>(<a href="https://github.com/sophoslabs/IoCs/blob/master/NemesIIS_IOCs_Dec2026.csv">IOC 목록</a>)</td></tr>
+<tr><td nowrap>StealthMole</td><td><a href="https://artex.mole-lab.org">artex.mole-lab.org</a>(ARTEX in Asia 대시보드)</td></tr>
 <tr><td nowrap>The Hacker News</td><td><a href="https://thehackernews.com/2026/11/backdoored-docker-image-for-artex-ai.html">backdoored docker image for artex ai.html</a></td></tr>
 <tr><td nowrap>Unit 42</td><td><a href="https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/">artex and ai powered red teaming tools</a></td></tr>
 <tr><td nowrap>Wiz</td><td><a href="https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors">artex in the wild storm 0940 expands targeting of it and software vend</a></td></tr>
 <tr><td nowrap>Xint(Theori)</td><td><a href="https://xint.io/resources/artex-case-study-and-defense-guide">artex case study and defense guide</a></td></tr>
 <tr><td nowrap>Zscaler</td><td><a href="https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign">inside global ai assisted hacking campaign</a></td></tr>
 </table>
+
+- **StealthMole**: 대시보드 자료(2026-12-14 기준)를 사람이 한 번 받은 사본이다. 자동으로 다시 받지 않는다. 대시보드에만 나온 IP는 note에 역할을 적었다. 대시보드 안내대로 승인된 레드팀일 수도 있어, 노출만으로 공격 의도를 단정하지 않는다.
+- **Sophos NemesIIS**: IOC 목록에 값마다 ARTEX 표시가 없다. 다른 출처가 ARTEX로 본 IP가 값이나 설명에 나온 행만 싣는다.
