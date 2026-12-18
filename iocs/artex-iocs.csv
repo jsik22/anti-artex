@@ -1,4 +1,4 @@
-indicator,type,status_2026-12-17,recommendation,sources,note
+indicator,type,status_2026-12-18,recommendation,sources,note
 0de14c77-b9b0-4137-9360-34878a929827,azure-app-id,,사냥(로그 대조),Microsoft; SentinelOne,
 2399d300-6fca-4e6a-a686-399fefe75b83,azure-app-id,,사냥(로그 대조),ConnectWise / Huntress(MalwareMustDie 목록 경유),
 24205314-2b89-4e07-a2a4-579e898a5640,azure-app-id,,사냥(로그 대조),Huntress; Microsoft; SentinelOne,
@@ -620,7 +620,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.157.83.69,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.157.88.189,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.157.89.117,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.157.90.165,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.157.90.165,ipv4,최근 관측 있음,기록용(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.157.91.222,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.157.96.45,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.157.99.90,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
@@ -636,7 +636,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.163.199.114,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.163.206.17,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.163.219.28,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Open directory. 노출만으로 공격 의도를 단정하지 않음
-43.163.224.133,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.163.224.133,ipv4,최근 관측 없음,사냥(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.163.230.98,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.163.237.193,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.163.80.162,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
@@ -644,7 +644,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.163.97.197,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.164.128.15,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.165.172.53,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.165.173.51,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.165.173.51,ipv4,최근 관측 있음,기록용(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.165.175.214,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.165.178.239,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Open directory. 노출만으로 공격 의도를 단정하지 않음
 43.166.11.142,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
@@ -690,7 +690,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.166.25.192,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.166.25.250,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.166.25.253,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.166.3.215,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.166.3.215,ipv4,최근 관측 있음,기록용(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.166.42.115,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.166.5.123,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.166.6.220,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
@@ -715,7 +715,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.167.18.211,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.167.180.27,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.167.186.189,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Open directory. 노출만으로 공격 의도를 단정하지 않음
-43.167.191.176,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.167.191.176,ipv4,최근 관측 있음,기록용(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.167.193.240,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.167.199.133,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 C2 / tunnel. 노출만으로 공격 의도를 단정하지 않음
 43.167.213.146,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
@@ -764,7 +764,7 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.173.12.21,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.173.13.134,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.173.14.50,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.173.21.87,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.173.21.87,ipv4,최근 관측 있음,기록용(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.173.22.27,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.173.246.29,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.173.247.248,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
@@ -789,9 +789,9 @@ xcai.pro,domain,해석 안 됨,기록용(지금 해석 안 됨),CrowdStrike; Hun
 43.173.6.202,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.173.7.54,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.98.163.80,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.98.168.25,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.98.181.63,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
-43.98.184.89,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.98.168.25,ipv4,최근 관측 없음,사냥(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.98.181.63,ipv4,최근 관측 없음,사냥(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
+43.98.184.89,ipv4,최근 관측 없음,사냥(판정 보류 중),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 43.98.196.73,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 45.127.35.186,ipv4,최근 관측 있음,사냥(로그 대조),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
 45.13.186.100,ipv4,최근 관측 없음,기록용(최근 관측 없음),StealthMole(artex.mole-lab.org),StealthMole 관측 역할 Console only. 노출만으로 공격 의도를 단정하지 않음
