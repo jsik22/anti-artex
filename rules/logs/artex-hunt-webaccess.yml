@@ -44,12 +44,12 @@ detection:
     - cs-user-agent|startswith: 'norma/'
     - cs-user-agent|contains:
         - 'spa-api-recon'
-        - 'artex-enrich'
         - 'antifox-enrich'
         - 'artifex-enrich'
         - 'wsartex-enrich'
         - 'prtseek'
         - 'YCode-recon'
+    - cs-user-agent|re: '(?i)(^|[^a-z])artex(verify)?([^a-z]|$)'   # 독립된 단어 artex(IDS 9278307 rev 2와 같은 기준)
   condition: selection
 falsepositives:
   - Norma SDK를 쓰는 다른 에이전트(norma/는 ARTEX 전용이 아님)
@@ -86,4 +86,89 @@ correlation:
 falsepositives:
   - curl로 여러 엔드포인트를 도는 모니터링·배포 점검 스크립트(출발지를 제외 목록에 넣는다)
 level: low
-
+---
+# 4) 세션·파라미터 상관 룰(v0.6.1). 근거와 한계: docs/lab-mock-2027-01-02.md. ARTEX 전용이 아닌 자동화 공격 일반 신호다.
+#    session_cookie는 표준 필드가 아니다. Cookie 헤더에서 세션 쿠키(JSESSIONID, PHPSESSID 등) 값만 뽑아 채운다(해시도 된다).
+#    쿠키 전체나 모두가 같은 쿠키(언어 설정 등)를 넣으면 여러 사용자가 한 세션으로 묶인다. 기본 접근 로그에는 쿠키가 없으므로 로그 형식에 더한다.
+title: Web request carrying a session cookie (base)
+id: 2b00f265-ba4d-5b30-8b11-c73c101d4cfe
+name: anti_artex_session_request
+status: experimental
+logsource:
+  category: webserver
+detection:
+  selection:
+    session_cookie|re: '.+'
+  condition: selection
+level: informational
+---
+# 4-1) 같은 세션 쿠키를 60초 안에 서로 다른 UA 3개 이상이 쓴다(여러 도구가 세션 하나를 함께 쓰는 공격).
+#      UA가 번갈아 바뀐 횟수는 Sigma로 표현할 수 없다. 횟수까지 보는 조건은 KQL 5번에 있다.
+title: One session cookie used by three or more User-Agents
+id: aaabca8e-c64e-5980-85c8-4db70e935d1b
+status: experimental
+correlation:
+  type: value_count
+  rules:
+    - anti_artex_session_request
+  group-by:
+    - session_cookie
+  timespan: 60s
+  condition:
+    field: cs-user-agent
+    gte: 3
+falsepositives:
+  - 웹뷰, 통신 모듈, 다운로드 관리자가 세션을 함께 쓰는 모바일 앱
+level: medium
+---
+# 4-2) 같은 세션 쿠키가 60초 안에 출발지 IP 3개 이상에서 나온다(프록시를 바꿔 가며 쓰는 공격).
+title: One session cookie seen from three or more source IPs
+id: 793bd573-03c4-5c91-a98d-09576d06eb50
+status: experimental
+correlation:
+  type: value_count
+  rules:
+    - anti_artex_session_request
+  group-by:
+    - session_cookie
+  timespan: 60s
+  condition:
+    field: c-ip
+    gte: 3
+falsepositives:
+  - 공인 IP 여러 개를 번갈아 쓰는 회사망 출구, 출발지가 프록시·CDN IP로 기록되는 환경
+level: medium
+---
+# 4-3) 같은 출발지가 5분 안에 같은 경로에 서로 다른 쿼리를 15개 이상 보낸다(느린 파라미터 값 반복 대입).
+#      캐시 방지 파라미터(_, ts 등)가 든 요청은 세지 않는다.
+title: Web request with query string and no cache-busting parameter (base)
+id: 90cdf231-238a-5e8b-833e-bf0f06216f91
+name: anti_artex_query_request
+status: experimental
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-query|contains: '='
+  filter_cachebust:
+    cs-uri-query|re: '(?i)(^|&)(_|_dc|t|ts|time|timestamp|cb|rnd|rand|nocache)='
+  condition: selection and not filter_cachebust
+level: informational
+---
+title: Many distinct query strings to one path from one source
+id: 5a8efc02-16fe-5289-b0e4-c35d700e70ba
+status: experimental
+correlation:
+  type: value_count
+  rules:
+    - anti_artex_query_request
+  group-by:
+    - c-ip
+    - cs-uri-stem
+  timespan: 5m
+  condition:
+    field: cs-uri-query
+    gte: 15
+falsepositives:
+  - 검색어 자동 완성 경로, 여러 사람이 한 IP로 나가는 NAT, 쿼리로 목록을 넘기는 연계 시스템
+level: low

@@ -1,7 +1,8 @@
 // anti-artex 로그 사냥 쿼리(KQL). 근거: docs/lab-mock-2026-11-23.md.
 // 테이블·필드 이름은 환경에 맞게 바꾼다(예: W3CIISLog의 cIP·csUserAgent, CommonSecurityLog의 SourceIP·RequestClientApplication).
 // 검증: Kusto.Language 분석기로 구문·의미 오류 0건(W3CIISLog 스키마 기준). 실험실 캡처에 같은 집계를 적용한 결과는 문서 참조.
-let WebLogs = W3CIISLog | project TimeGenerated, SrcIp = cIP, UA = csUserAgent, Method = csMethod, Path = csUriStem;
+let WebLogs = W3CIISLog | project TimeGenerated, SrcIp = cIP, UA = csUserAgent, Method = csMethod, Path = replace_regex(csUriStem, @"(?i);jsessionid=.*$", ""), Query = csUriQuery,
+    Session = extract(@"(?i)(?:^|;[\s+]*)((?:JSESSIONID|PHPSESSID|ASP\.NET_SessionId|connect\.sid)=[^;]+)", 1, csCookie);   // 세션 쿠키만 뽑는다. 이름은 환경에 맞게 더한다
 let NatExclude = dynamic([]);   // 여러 사람이 한 IP로 나가는 사무실 NAT·사내 프록시 출구 IP를 넣는다
 // 1) 60초 안 서로 다른 브라우저 UA 4개 이상(요청마다 UA를 무작위로 바꾸는 계열)
 WebLogs
@@ -16,11 +17,41 @@ WebLogs
 | where LoginPosts >= 7;
 // 3) ARTEX 도구·포크 UA(IDS 9278301~11과 같은 내용)
 WebLogs
-| where UA startswith "norma/" or UA has_any ("spa-api-recon", "artex-enrich", "antifox-enrich", "artifex-enrich", "wsartex-enrich", "prtseek", "YCode-recon")
+| where UA startswith "norma/" or UA has_any ("spa-api-recon", "antifox-enrich", "artifex-enrich", "wsartex-enrich", "prtseek", "YCode-recon")
+    or UA matches regex @"(?i)(^|[^a-z])artex(verify)?([^a-z]|$)"   // 독립된 단어 artex(IDS 9278307 rev 2와 같은 기준)
 | summarize Requests = count(), UAs = make_set(UA, 10), First = min(TimeGenerated), Last = max(TimeGenerated) by SrcIp;
 // 4) curl 경로 확인 연속: 60초 안 curl로 서로 다른 경로 15개 이상(워커 curl 정찰, 자동화 일반 신호, 2026-12-04). 모니터링 스크립트 출발지는 제외 목록에
 WebLogs
 | where UA startswith "curl/" and SrcIp !in (NatExclude)
 | summarize Paths = dcount(Path), Requests = count() by SrcIp, bin(TimeGenerated, 60s)
 | where Paths >= 15
-| order by Paths desc
+| order by Paths desc;
+// 5~8) 세션·파라미터 상관 쿼리(v0.6.1). 근거와 한계: docs/lab-mock-2027-01-02.md. ARTEX 전용이 아닌 자동화 공격 일반 신호다.
+// 5) 세션 내 UA 반복 변경: 같은 세션 쿠키에서 60초 안에 UA가 4번 이상 바뀌고, 자동화 도구 UA가 있거나 UA가 3개 이상
+WebLogs
+| where isnotempty(Session)
+| extend Window = bin(TimeGenerated, 60s)
+| sort by Session asc, TimeGenerated asc
+| extend Switched = Session == prev(Session) and Window == prev(Window) and UA != prev(UA)
+| summarize Switches = countif(Switched), UAs = dcount(UA), ToolRequests = countif(UA in ("", "-") or UA matches regex @"(?i)curl|python|go-http-client|headless|wget|sqlmap|nuclei|httpx|ffuf|norma|recon"), UAList = make_set(UA, 10) by Session, Window
+| where Switches >= 4 and (ToolRequests > 0 or UAs >= 3);
+// 6) 세션별 IP 수: 같은 세션 쿠키가 60초 안에 출발지 IP 3개 이상. 공인 IP를 여러 개 쓰는 회사망 출구는 제외 목록에
+WebLogs
+| where isnotempty(Session) and SrcIp !in (NatExclude)
+| summarize SrcIps = dcount(SrcIp), IpList = make_set(SrcIp, 10) by Session, bin(TimeGenerated, 60s)
+| where SrcIps >= 3;
+// 7) 파라미터 값 반복 대입: 같은 출발지가 5분 안에 같은 경로·파라미터에 서로 다른 값 15개 이상(캐시 방지 파라미터는 지우고 센다). 자동 완성 경로는 제외
+WebLogs
+| extend Q = replace_regex(Query, @"(?i)(^|&)(_|_dc|t|ts|time|timestamp|cb|rnd|rand|nocache)=[^&]*", "")
+| where Q contains "=" and SrcIp !in (NatExclude)
+| extend Params = replace_regex(Q, @"=[^&]*", "=")
+| mv-expand Window = pack_array(bin(TimeGenerated, 5m), bin(TimeGenerated + 150s, 5m) - 150s) to typeof(datetime)   // 구간을 반씩 겹쳐, 느린 반복이 경계에서 나뉘어 빠지지 않게 한다
+| summarize Values = dcount(Q), Requests = count() by SrcIp, Path, Params, Window
+| where Values >= 15;
+// 8) 정적 파일 없는 세션: 같은 세션 쿠키로 60초 안에 서로 다른 URL 15개 이상, 정적 파일 요청 0건. 정적 파일을 다른 서버에서 주는 사이트에는 쓰지 않는다
+WebLogs
+| where isnotempty(Session)
+| extend Q = replace_regex(Query, @"(?i)(^|&)(_|_dc|t|ts|time|timestamp|cb|rnd|rand|nocache)=[^&]*", "")
+| extend IsStatic = Path matches regex @"(?i)\.(css|js|png|jpe?g|gif|svg|ico|woff2?)$"
+| summarize Urls = dcountif(strcat(Path, "?", Q), not(IsStatic)), StaticRequests = countif(IsStatic) by Session, bin(TimeGenerated, 60s)
+| where Urls >= 15 and StaticRequests == 0

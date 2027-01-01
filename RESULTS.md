@@ -1,9 +1,9 @@
 # 회귀 시험 결과
 
-- 실행: 2026-12-03T18:37Z
+- 실행: 2027-01-01T20:11Z
 - 엔진: Suricata version 7.0.17, Snort++ 3.10.0.0
 
-**suricata**: 공격형 37/37 탐지(알려진 공백 0) · 정상 91/91 조용(오탐 0)
+**suricata**: 공격형 49/49 탐지(알려진 공백 0) · 정상 95/95 조용(오탐 0)
 
 | 케이스 | 묶음 | 기대 | 결과 | 설명 |
 |---|---|---|---|---|
@@ -39,6 +39,22 @@
 | F-artex-update-check | fork-shape | True | 탐지 9278308 | 포크 01 업데이트 확인(POLICY) |
 | X-enrich-generic | benign | False | - | 다른 제품의 -enrich UA |
 | X-artexpo | benign | False | - | ARTEX 비슷한 단어가 든 UA |
+| R-artex-worker | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-pentest-browser | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-verify-browser | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-compat | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-artexverify | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-bare | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-audit | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-canary | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-pentest | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-readonly | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-spawn | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-verify | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| X-smartexplorer | benign | False | - | 단어 중간에 artex가 든 UA |
+| X-chartexporter | benign | False | - | 단어 중간에 artex가 든 UA |
+| X-startexternal | benign | False | - | 단어 중간에 artex가 든 UA |
+| X-artexperts | benign | False | - | 단어 중간에 artex가 든 UA |
 | X-prtseek-word | benign | False | - | prtseek 블로그 방문 브라우저(쿼리) |
 | S-go-chrome | fork-ua | True | 탐지 9278394 | WebFetch 모양 + Chrome UA(브라우저 UA 무작위 포크 흉내) |
 | S-go-firefox | fork-ua | True | 탐지 9278394 | WebFetch 모양 + Firefox UA(Norma 검색 백엔드 UA) |
@@ -169,7 +185,7 @@
 | C-browser-29 | benign | False | - | 브라우저 사용자 요청 29번째 |
 | C-browser-30 | benign | False | - | 브라우저 사용자 요청 30번째 |
 
-**snort**: 공격형 37/37 탐지(알려진 공백 0) · 정상 91/91 조용(오탐 0)
+**snort**: 공격형 49/49 탐지(알려진 공백 0) · 정상 95/95 조용(오탐 0)
 
 | 케이스 | 묶음 | 기대 | 결과 | 설명 |
 |---|---|---|---|---|
@@ -205,6 +221,22 @@
 | F-artex-update-check | fork-shape | True | 탐지 9278308 | 포크 01 업데이트 확인(POLICY) |
 | X-enrich-generic | benign | False | - | 다른 제품의 -enrich UA |
 | X-artexpo | benign | False | - | ARTEX 비슷한 단어가 든 UA |
+| R-artex-worker | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-pentest-browser | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-verify-browser | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-compat | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-artexverify | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-bare | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-audit | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-canary | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-pentest | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-readonly | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-spawn | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| R-artex-verify | report-shape | True | 탐지 9278307 | 공개 보고(iocs/)에 실린 UA |
+| X-smartexplorer | benign | False | - | 단어 중간에 artex가 든 UA |
+| X-chartexporter | benign | False | - | 단어 중간에 artex가 든 UA |
+| X-startexternal | benign | False | - | 단어 중간에 artex가 든 UA |
+| X-artexperts | benign | False | - | 단어 중간에 artex가 든 UA |
 | X-prtseek-word | benign | False | - | prtseek 블로그 방문 브라우저(쿼리) |
 | S-go-chrome | fork-ua | True | 탐지 9278394 | WebFetch 모양 + Chrome UA(브라우저 UA 무작위 포크 흉내) |
 | S-go-firefox | fork-ua | True | 탐지 9278394 | WebFetch 모양 + Firefox UA(Norma 검색 백엔드 UA) |
